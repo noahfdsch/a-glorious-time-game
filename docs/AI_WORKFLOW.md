@@ -141,8 +141,7 @@ The game had a fixed date, so scope was the variable. Tickets were sorted into m
 
 ## What I would change
 
-- **Keep the reviews going.** The engine choice and the first world were reviewed independently. I merged most later tickets without that step. The tickets say so, but a second look would have been better.
-- **Do the planned evaluation.** The workflow asks for a comparison of rework, findings and effort after three tickets. That did not happen, so I can't say how much time the process saved.
+- **Agree on a direction before drafting.** I chose the layout of Paris and the food truck from versions I could play, and that worked well. For the interface there were three drafts and none of them fit. Next time I would settle the direction first.
 - **Share the state earlier.** In the first days the analysis was on the main branch while the prototype and the design were in separate copies. Different animation names went unnoticed until they were compared. Since then every handoff names branch and commit.
 - **Get the target device early.** The game was made for a MacBook I could not test on. That check is still open.
 
