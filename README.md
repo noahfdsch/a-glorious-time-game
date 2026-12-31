@@ -10,7 +10,7 @@ Built as a personal gift. Opens in the browser, nothing to install.
 ![WebGL 2](https://img.shields.io/badge/WebGL_2-990000?logo=webgl&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 
-<img src="docs/media/demo.gif" width="720" alt="Walking through Düsseldorf, Paris and Hội An with George the pug">
+<img src="docs/media/demo.webp" width="800" alt="Walking through Düsseldorf, Paris and Hội An with George the pug">
 
 </div>
 
@@ -23,6 +23,14 @@ The player starts at home, picks an outfit and walks out of the door with George
 | ![Düsseldorf in the morning](docs/media/duesseldorf.webp) **Düsseldorf** · coffee, ramen, a flea market | ![Paris at dusk](docs/media/paris.webp) **Paris** · blossoms, crêpes, the Eiffel Tower |
 | ![Boat landing in Ninh Bình](docs/media/ninhbinh.webp) **Ninh Bình** · a boat ride through a cave | ![Rice fields](docs/media/reisfelder.webp) **Rice fields** · terraces, buffalo, limestone hills |
 | ![Hội An at night](docs/media/hoian.webp) **Hội An** · lanterns, bún chả, a motorbike taxi | ![Film evening in the garden](docs/media/film.webp) **Film evening** · the end of the journey |
+
+## Core features
+
+| | |
+| --- | --- |
+| ![Character editor with outfits at the wardrobe](docs/media/editor.webp) **Character editor** · hair, glasses, make-up, clothes and jewelry | ![Commands above George the pug](docs/media/george.webp) **George** · follows along, gives paw, lies down, gets petted |
+| ![Hand-drawn George comics at the flea market](docs/media/comics.webp) **Flea market** · browse comics and pick one up | ![Ordering a drink at the beach café](docs/media/drink.webp) **Food and drinks** · choose from the menu, then eat and drink |
+| ![Climbing the boulder wall](docs/media/climb.webp) **Ways to travel** · climb the wall, ride the jeepney, boat and motorbike | ![Map with all places](docs/media/map.webp) **Map** · jump to any place of the journey |
 
 ## What is inside
 
