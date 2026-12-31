@@ -1,0 +1,33 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build output and caches
+node_modules/
+dist/
+dist-geschenk/
+build/
+bin/
+obj/
+coverage/
+.cache/
+test-results/
+playwright-report/
+
+# Own comic covers stay on this computer
+/eigene-comics/*
+!/eigene-comics/liste.json
+!/eigene-comics/LIESMICH.md
+
+# Photos and message for the evening at home stay on this computer
+/eigene-fotos/*
+!/eigene-fotos/LIESMICH.md

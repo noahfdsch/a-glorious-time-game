@@ -1,0 +1,22 @@
+{
+  "name": "a-glorious-time",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:geschenk": "tsc --noEmit && vite build --mode geschenk --outDir dist-geschenk",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@babylonjs/loaders": "^9.40.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

@@ -1,0 +1,667 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #89c5d4;
+  color: #263e35;
+  font:
+    600 14px system-ui,
+    sans-serif;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  outline: none;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+header,
+footer,
+.tools,
+.location,
+button,
+footer span {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: fixed;
+  inset: 24px 26px auto;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.location,
+button,
+aside,
+footer,
+#george-tip,
+#message {
+  background: #fffae9f2;
+  box-shadow: 0 4px 14px #312c161c;
+  border: 1px solid #fff9;
+}
+.location {
+  flex: none;
+  white-space: nowrap;
+  padding: 10px 24px 10px 12px;
+  gap: 12px;
+  border-radius: 38px;
+}
+#sun {
+  border-radius: 50%;
+  background: #ffe5a0;
+  color: #ba5b23;
+  text-align: center;
+  font: 30px/44px system-ui;
+  width: 44px;
+}
+small {
+  display: block;
+  letter-spacing: 2px;
+  font-size: 9px;
+  color: #7a694c;
+  margin-bottom: 1px;
+}
+strong {
+  font:
+    bold 22px Georgia,
+    serif;
+}
+.tools {
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 10px;
+  pointer-events: auto;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  justify-content: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  font: 26px system-ui;
+  gap: 3px;
+}
+button:hover,
+button[aria-expanded="true"] {
+  background: #ffe5a0;
+}
+i {
+  border-radius: 2px;
+  width: 4px;
+  background: currentColor;
+  height: 18px;
+}
+i:first-child {
+  height: 9px;
+  margin-top: 9px;
+}
+i:last-child {
+  height: 13px;
+  margin-top: 5px;
+}
+aside {
+  position: fixed;
+  top: 97px;
+  right: 26px;
+  border-radius: 18px;
+  padding: 18px;
+  line-height: 2;
+  max-height: 70vh;
+  overflow: auto;
+}
+output {
+  display: block;
+  font: 14px/1.6 monospace;
+  white-space: pre;
+}
+aside button {
+  border-radius: 12px;
+  width: 100%;
+  font-size: 14px;
+  height: 34px;
+  margin-top: 8px;
+}
+footer,
+#message {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 30px;
+  padding: 10px 20px;
+  gap: 22px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+footer span {
+  gap: 9px;
+}
+#moods:not([hidden]) {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: max-content;
+  max-width: 94vw;
+  justify-content: center;
+}
+#moods button {
+  width: auto;
+  padding: 0 15px;
+  border-radius: 22px;
+  font: 600 14px system-ui;
+}
+#moods button[aria-pressed="true"] {
+  color: #fff9dd;
+  background: #24483e;
+  border: 2px solid #ffdb73;
+}
+footer:has(.resting) span:nth-child(2) {
+  display: none;
+}
+kbd {
+  font: 700 12px system-ui;
+  border: 1px solid #b9b7a3;
+  border-bottom-width: 3px;
+  border-radius: 7px;
+  padding: 4px 7px;
+}
+#message {
+  top: 43%;
+  bottom: auto;
+  white-space: normal;
+  width: max-content;
+  max-width: 90vw;
+}
+@media (max-width: 550px) {
+  header {
+    inset: 10px 10px auto;
+  }
+  footer {
+    font-size: 11px;
+    gap: 8px;
+    padding: 8px;
+  }
+  strong {
+    font-size: 17px;
+  }
+}
+#george-tip:not([hidden]) {
+  position: fixed;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%);
+  width: min(390px, 92vw);
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+#george-tip svg {
+  flex: none;
+}
+#stall[hidden] {
+  display: none;
+}
+/* Closer look at a market stand: other keys apply. */
+footer .browse,
+body.browsing footer span:not(#stall, .browse) {
+  display: none;
+}
+body.browsing .tools {
+  visibility: hidden;
+}
+body.browsing footer .browse {
+  display: flex;
+}
+body.eating footer #pick,
+body.browsing:not(.holding) footer #turn {
+  display: none;
+}
+#atlas,
+#outfit,
+#look,
+#paris,
+#shawarma,
+#tempo {
+  width: auto;
+  padding: 0 16px;
+  font: 700 14px system-ui;
+  border-radius: 26px;
+}
+#map {
+  width: min(890px, 94vw);
+  max-height: 92dvh;
+  background: #fff9e8;
+  border: none;
+  color: #243d36;
+  border-radius: 24px;
+  padding: 24px;
+}
+#map::backdrop {
+  background: #152c32ae;
+}
+#map > button {
+  float: right;
+}
+#map h2 {
+  font: bold 28px Georgia;
+  margin: 0;
+}
+#map section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 356px;
+  gap: 14px;
+  align-items: center;
+}
+#map svg {
+  width: 100%;
+  border-radius: 16px;
+  background: #92b681;
+}
+#map nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+#map nav h3 {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+  font: 700 13px system-ui;
+}
+#map nav button {
+  border-radius: 10px;
+  font: 600 14px system-ui;
+  justify-content: start;
+  padding: 0 12px;
+  width: 100%;
+  height: 31px;
+  box-shadow: none;
+  background: #f2e7cb;
+}
+#map nav button:hover {
+  background: #ffcf74;
+}
+@media (max-width: 640px) {
+  #map section {
+    grid-template-columns: 1fr;
+  }
+  #map nav {
+    grid-template-columns: 1fr 1fr;
+  }
+  #atlas,
+  #outfit,
+  #look,
+  #paris,
+  #shawarma,
+  #tempo {
+    padding: 0 8px;
+    height: 34px;
+    font-size: 12px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .tools button {
+    width: 32px;
+    height: 34px;
+  }
+  #sun {
+    display: none;
+  }
+  .location {
+    padding: 8px;
+  }
+  .location small {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  footer:has(#stall:not([hidden])) span:not(#stall) {
+    display: none;
+  }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 53%,
+    transparent 24%,
+    rgba(49, 18, 8, 0.21) 64%,
+    rgba(24, 9, 3, 0.64)
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+body.interior::after {
+  opacity: 1;
+}
+body.interior header,
+body.interior footer {
+  z-index: 1;
+  opacity: 0.76;
+  transition: opacity 0.2s;
+}
+body.interior header {
+  top: 10px;
+  left: 12px;
+  right: 12px;
+}
+body.interior header .location {
+  transform-origin: top left;
+  transform: scale(0.78);
+}
+body.interior header .tools {
+  transform-origin: top right;
+  transform: scale(0.8);
+}
+body.interior footer {
+  bottom: 10px;
+}
+body.interior header:hover,
+body.interior footer:hover {
+  opacity: 1;
+}
+
+/* Character editor, commands and speech in the warm card style of ART-01. */
+#editor:not([hidden]) {
+  position: fixed;
+  /* Above the shading of the room. */
+  z-index: 1;
+  /* The top stays in place while the areas differ in height. */
+  top: max(3dvh, calc(50dvh - 330px));
+  right: clamp(16px, 5vw, 72px);
+  width: min(460px, 92vw);
+  max-height: 94dvh;
+  overflow: auto;
+  padding: 26px;
+  border-radius: 26px;
+  background: #fffdf6;
+  color: #463327;
+  box-shadow: 0 14px 44px #3a231352;
+  font-family:
+    ui-rounded, "SF Pro Rounded", Quicksand, "Trebuchet MS", system-ui,
+    sans-serif;
+}
+#editor h2 {
+  font:
+    bold 27px Georgia,
+    serif;
+  margin: 2px 0 16px;
+}
+#editor p {
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 4px 0 0;
+  color: #6f5847;
+}
+#editor button {
+  width: auto;
+  height: auto;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: #f6ead2;
+  color: #463327;
+  box-shadow: none;
+  font:
+    650 14.5px/1.2 ui-rounded,
+    "SF Pro Rounded",
+    Quicksand,
+    "Trebuchet MS",
+    system-ui,
+    sans-serif;
+}
+#editor button:hover {
+  background: #ffe7b3;
+}
+#editor button:focus-visible,
+#commands button:focus-visible {
+  outline: 3px solid #b45928;
+  outline-offset: 2px;
+}
+#editor-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ead9bb;
+}
+#editor #editor-tabs button {
+  background: none;
+  padding: 8px 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#editor #editor-tabs button[aria-pressed="true"] {
+  background: #463327;
+  color: #fffdf6;
+}
+#editor-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0;
+}
+#editor-choices:is(.hair, .top, .over, .trousers) {
+  grid-template-columns: repeat(4, 1fr);
+}
+#editor-choices.outfit {
+  grid-template-columns: repeat(5, 1fr);
+}
+#editor-choices:is(.sight, .extra, .jewelry) {
+  grid-template-columns: repeat(3, 1fr);
+}
+#editor #editor-choices button {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border-width: 3px;
+  background: radial-gradient(circle at 50% 35%, #fbf3e2, #ecd9b6);
+}
+#editor-choices canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+#editor-choices canvas[data-ready] {
+  opacity: 1;
+}
+#editor #editor-choices button:hover {
+  border-color: #e3b98c;
+}
+/* Wearing nothing there is a choice of its own. */
+#editor-choices button span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5px 0 6px;
+  background: rgb(45 33 29 / 82%);
+  color: #fff6e5;
+  text-align: center;
+}
+/* The chosen ones carry a tick. */
+#editor-choices button[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #c4562f;
+  color: #fff;
+  font: 700 13px/21px system-ui;
+  text-align: center;
+}
+#editor #editor-choices button[aria-pressed="true"] {
+  border-color: #c4562f;
+}
+#editor-colors strong {
+  font:
+    650 13px system-ui,
+    sans-serif;
+}
+#editor-colors div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 8px;
+}
+#editor #editor-colors button {
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--tone);
+  border: 3px solid #fffdf6;
+  box-shadow: 0 0 0 1.5px #cdb893;
+}
+#editor #editor-colors button[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #c4622f;
+}
+#editor-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 0;
+  /* Stays in reach when a low window makes the card scroll. */
+  position: sticky;
+  bottom: -26px;
+  background: #fffdf6;
+}
+#editor #editor-done {
+  background: #c4562f;
+  color: #fff;
+}
+#editor #editor-done:hover {
+  background: #a94521;
+}
+body.editing header,
+body.editing footer,
+body.editing #george-tip,
+body.editing #commands,
+body.editing #moods {
+  visibility: hidden;
+}
+#commands:not([hidden]) {
+  position: fixed;
+  right: 26px;
+  bottom: 22px;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+#command-list:not([hidden]) {
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+}
+#commands button {
+  width: auto;
+  height: 42px;
+  padding: 0 16px 0 9px;
+  gap: 10px;
+  border-radius: 22px;
+  background: #fffdf6;
+  color: #463327;
+  font:
+    650 14px ui-rounded,
+    "SF Pro Rounded",
+    Quicksand,
+    "Trebuchet MS",
+    system-ui,
+    sans-serif;
+}
+#commands button:hover,
+#command-key[aria-expanded="true"] {
+  background: #ffe7b3;
+}
+#commands kbd {
+  min-width: 25px;
+  text-align: center;
+  border-color: #cdb893;
+}
+.speech:not([hidden]) {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 9px 15px;
+  border-radius: 17px;
+  background: #fffdf6;
+  color: #463327;
+  box-shadow: 0 4px 14px #312c1633;
+  font:
+    700 15px ui-rounded,
+    "SF Pro Rounded",
+    Quicksand,
+    "Trebuchet MS",
+    system-ui,
+    sans-serif;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.speech::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 15px;
+  height: 15px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 0 0 4px 0;
+}
+@media (max-width: 760px) {
+  #editor:not([hidden]) {
+    top: auto;
+    bottom: 10px;
+    right: 4vw;
+    transform: none;
+    max-height: 56dvh;
+    padding: 16px;
+  }
+  #editor h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  #commands:not([hidden]) {
+    bottom: 76px;
+    right: 10px;
+  }
+}
+
+/* Speaker: a small box with a cone, the bars show that sound is on. */
+#sound svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+}
+.tools [hidden],
+#sound[aria-pressed="true"] .off,
+#sound[aria-pressed="false"] .on {
+  display: none;
+}
