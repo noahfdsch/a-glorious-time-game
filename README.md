@@ -32,19 +32,41 @@ The player starts at home, picks an outfit and walks out of the door with George
 | ![Hand-drawn George comics at the flea market](docs/media/comics.webp) **Flea market** · browse comics and pick one up | ![Ordering a drink at the beach café](docs/media/drink.webp) **Food and drinks** · choose from the menu, then eat and drink |
 | ![Climbing the boulder wall](docs/media/climb.webp) **Ways to travel** · climb the wall, ride the jeepney, boat and motorbike | ![Map with all places](docs/media/map.webp) **Map** · jump to any place of the journey |
 
-## What is inside
+## How I worked with AI agents
+
+I led this project as the product owner of three AI coding agents: Codex, Gemini and Claude Code. I set the goal, the scope and the look, played the results and decided what stays. The agents planned, wrote, tested and reviewed the code.
+
+```mermaid
+flowchart LR
+    B["My ticket<br/>goal, scope, criteria"] --> C["Lead agent<br/>plans and builds"]
+    C --> D["Tests, review<br/>based on risk"]
+    D -->|Fix| C
+    D --> E["I play it<br/>and decide"]
+    E -->|Change| B
+    E --> F["Merge"]
+```
+
+| Principle | In practice |
+| --- | --- |
+| **One agent owns a task** | A second agent joins only for a clear reason, such as an independent review |
+| **Effort follows risk** | Three levels, from a quick self-check to an adversarial review |
+| **Context lives in files** | Rules, decisions and tickets are in Git, and an agent loads only what the task needs |
+| **Clear limits** | Agents decide on details and ask about scope, cost, privacy and publishing |
+| **Proof before praise** | Tests that did not run are listed as open, not as passed |
+
+**15 days** from the first commit to the gift version · **22** merged pull requests · **91** logic tests · **9** scripted browser runs
+
+**[Read the case study](docs/AI_WORKFLOW.md)** with the engine scorecard, a review that asked for changes, a performance problem that needed no new code, and what I would do differently.
+
+## Under the hood
 
 - **Geometry from code.** Houses, trees, food, clothes and characters are written in TypeScript and built when the game starts, without a 3D modelling program.
-- **Characters with a continuous skin.** Soft volumes melt into one mesh and move with a skeleton. George walks, sniffs, sits and can be petted.
-- **A character editor.** Hair, glasses, make-up and clothes can be combined, with small previews taken from the real model.
+- **Characters with a continuous skin.** Soft volumes melt into one mesh with surface nets and move with a skeleton.
+- **A dog that finds his way.** George uses A* path search. He looks nearby first and widens the search only when needed.
+- **A camera that keeps the player in view.** Walls, tables, tree crowns and parasols count as obstacles for the camera, even where you can walk underneath.
 - **One world without loading screens.** Sky, light and fog change on the way from morning in Düsseldorf to night in Hội An.
-- **Things to do.** Ride a jeepney, a boat and a motorbike, climb a wall, feed ducks, order food, look through a market stall.
-- **A safety net for slower computers.** The game lowers its resolution when the frame rate stays low.
+- **Smooth on more computers.** Still objects are merged into larger blocks, outfit previews are sewn in background threads, and the resolution drops when the frame rate stays low.
 - **Few dependencies.** The two Babylon.js packages are the only ones at runtime.
-
-## How it was made
-
-I set the idea, the places, the look and the priorities, tried out every round and decided what stays. The code was written together with AI coding agents (Claude Code, Codex, Gemini), which worked through tickets, separate branches and handoffs.
 
 ## Run it
 
@@ -76,7 +98,7 @@ The interface of the game is in German. Your own comic covers and photos for the
 src/      game code: world, characters, camera, interface
 tests/    logic tests and browser playthroughs
 assets/   textures, map pictures, fonts
-docs/     pictures for this page
+docs/     AI workflow case study, pictures for this page
 scripts/  creates the placeholder model
 ```
 
