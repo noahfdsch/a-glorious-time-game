@@ -4,7 +4,7 @@ A case study of one person leading three AI coding agents: **Codex**, **Gemini**
 
 The project notes are in German and stay private because the game is a personal gift. This page sums them up. All numbers come from the tickets and the Git history.
 
-[Principle](#the-principle) · [Who does what](#who-does-what) · [Path of a ticket](#the-path-of-a-ticket) · [Context](#context-as-files) · [Three examples](#three-examples) · [Scope](#scope-and-priorities) · [What I would change](#what-i-would-change)
+[Principle](#the-principle) · [Who does what](#who-does-what) · [Path of a ticket](#the-path-of-a-ticket) · [Context](#context-as-files) · [Three examples](#three-examples) · [Scope](#scope-and-priorities) · [Did it help?](#did-the-structure-help) · [What I would change](#what-i-would-change)
 
 ## The principle
 
@@ -138,6 +138,31 @@ The game had a fixed date, so scope was the variable. Tickets were sorted into m
 - **Not built:** online save games. They stayed in the backlog, progress is kept in the browser.
 - **Switched off by default:** the sound. I did not like the first version, and other things mattered more.
 - **Revised:** the world map. The first one was too cramped, the second too spread out.
+
+## Did the structure help?
+
+Yes, at several points that can be shown. It is not a controlled experiment: the game was built once, so there is no second version made by many agents or by loose prompting to compare it with.
+
+### Evidence from this project
+
+| What happened | What it shows |
+| --- | --- |
+| The first walkable world passed its 20 logic tests, the build and 3 browser runs. The independent review of the same commit still found **13 points, 2 of them serious**. One let the climbing wall cover the whole screen. | Green tests were not enough. A second agent with a fresh view found what the first had missed. |
+| Both serious findings were fixed **before the merge**, together with several smaller ones, and 4 new tests came with the fixes. | Findings turned into lasting checks. They still run on every push, for example for the [camera and the dog](../tests/world.test.mjs). |
+| Later, two sessions worked on the same follow-up problems at the same time. Several fixes were **written twice**, and one set was thrown away. | More agents without one clear owner created extra work. It is one case, not a statistic. |
+| A frame rate of 7 to 8 was **measured before anything was rebuilt**. The cause was a browser setting. | Looking for the cause first avoided work on the wrong problem. |
+
+### What research says
+
+| Source | Finding |
+| --- | --- |
+| [Parallel subagents for coding](https://arxiv.org/abs/2611.33893), preprint 2026 | Parallel subagents passed about 1 to 5 percentage points more hidden tests, at up to 3.8 times the cost. At equal cost a single agent matched or beat them. Hard tasks gained more. |
+| [Scaling agent systems](https://arxiv.org/abs/2512.08296), preprint 2025, revised 2026 | On step-by-step planning, every multi-agent setup did worse than one agent, by 39 to 70 %. On work that splits well, such as financial analysis, teams did much better. |
+| [Anthropic on its research system](https://www.anthropic.com/engineering/multi-agent-research-system), 2025 | Multi-agent systems use about 15 times as many tokens as a chat, single agents about 4 times. Most coding tasks have fewer parts that can really run in parallel than research has. |
+
+This supports the basic choice: one agent owns a task, and a second one joins for a reason.
+
+**Research also sets limits.** A [study of 88,052 pull requests](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84) found no fewer defects when a written specification existed. Another found that [context files for agents](https://arxiv.org/abs/2602.11988) raise the cost by over 20 % without a clear gain in success. So documents alone are not the point. They should stay short and lead to checks, decisions and tests.
 
 ## What I would change
 

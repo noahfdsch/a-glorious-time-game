@@ -64,6 +64,8 @@ Three decisions that show how this worked:
 - **Performance.** The game ran at 7 to 8 frames per second on my laptop. Measuring first showed a browser setting as the cause, so no code had to be rebuilt.
 - **Scope.** The date was fixed, so features had to go. Online save games were never built, and two finished drafts were removed again.
 
+**Did the structure help?** In the first walkable world all tests were green, yet the independent review found 13 points, 2 of them serious. Both were fixed before the merge and are covered by tests today. [More evidence, research and limits](docs/AI_WORKFLOW.md#did-the-structure-help)
+
 **[Read the full case study](docs/AI_WORKFLOW.md)**
 
 ## Run it
