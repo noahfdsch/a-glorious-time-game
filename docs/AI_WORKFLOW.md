@@ -153,4 +153,4 @@ The game had a fixed date, so scope was the variable. Tickets were sorted into m
 
 The workflow is our own mix of these ideas, not a copy of one of them.
 
-[Back to the game](../README.md)
+[Architecture of the game](ARCHITECTURE.md) · [Back to the overview](../README.md)

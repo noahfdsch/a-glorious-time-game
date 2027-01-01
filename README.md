@@ -2,39 +2,43 @@
 
 # A Glorious Time
 
-**A cozy 3D browser game about a small journey with a pug called George.**<br>
-Built as a personal gift. Opens in the browser, nothing to install.
+**A 3D world in the browser. Generated from code, built by one person leading three AI agents.**
 
+[![Check](https://github.com/noahfdsch/a-glorious-time-game/actions/workflows/check.yml/badge.svg)](https://github.com/noahfdsch/a-glorious-time-game/actions/workflows/check.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Babylon.js](https://img.shields.io/badge/Babylon.js-BB464B?logo=babylondotjs&logoColor=white)
 ![WebGL 2](https://img.shields.io/badge/WebGL_2-990000?logo=webgl&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 
-<img src="docs/media/demo.webp" width="800" alt="Walking through Düsseldorf, Paris and Hội An with George the pug">
+**[Architecture](docs/ARCHITECTURE.md)** · **[AI workflow case study](docs/AI_WORKFLOW.md)** · **[Run it](#run-it)**
+
+<img src="docs/media/demo.webp" width="800" alt="Walking through the generated world with the dog following on his own">
 
 </div>
 
-## The journey
+This started as a personal gift and was led like a real product: with clear goals, tickets, limits, reviews and tests. The result is a complete 3D game that runs in the browser without an installation.
 
-The player starts at home, picks an outfit and walks out of the door with George. One connected world leads through Düsseldorf, Paris and Vietnam, and every place has its own time of day. On the way there is coffee at Bøhnli, ramen at Nokomi, shawarma from Mr. Zwirbel, a ride with the motorbike taxi Flitzo and an iced coffee on the beach at Mooncove Coffee, all of them invented. Nothing can be lost and there is no timer. After the last stop, an open-air film evening waits in the garden.
+I was the product owner. I set the goal, the scope and the limits, made the decisions and played the results. Codex, Gemini and Claude Code planned, wrote, tested and reviewed the code.
 
-| | |
-| --- | --- |
-| ![Düsseldorf in the morning](docs/media/duesseldorf.webp) **Düsseldorf** · coffee, ramen, a flea market | ![Paris at dusk](docs/media/paris.webp) **Paris** · blossoms, crêpes, the Eiffel Tower |
-| ![Boat landing in Ninh Bình](docs/media/ninhbinh.webp) **Ninh Bình** · a boat ride through a cave | ![Rice fields](docs/media/reisfelder.webp) **Rice fields** · terraces, buffalo, limestone hills |
-| ![Hội An at night](docs/media/hoian.webp) **Hội An** · lanterns, bún chả, a motorbike taxi | ![Film evening in the garden](docs/media/film.webp) **Film evening** · the end of the journey |
+| Focus | What is here | Look at |
+| --- | --- | --- |
+| **AI agents** | Three agents with roles, limits, shared context and handoffs | [Case study](docs/AI_WORKFLOW.md) |
+| **Product management** | Scope, priorities, acceptance criteria, decisions with reasons | [Scope and priorities](docs/AI_WORKFLOW.md#scope-and-priorities) |
+| **Engineering** | Generated characters, path search, camera, shaders, web workers | [Architecture](docs/ARCHITECTURE.md) |
+| **Quality** | 91 logic tests, 9 scripted browser runs, a check on every push | [Tests](docs/ARCHITECTURE.md#tests) |
 
-## Core features
+**15 days** from the first commit to the finished version · **22** merged pull requests · **2** runtime packages
 
-| | |
-| --- | --- |
-| ![Character editor with outfits at the wardrobe](docs/media/editor.webp) **Character editor** · hair, glasses, make-up, clothes and jewelry | ![Commands above George the pug](docs/media/george.webp) **George** · follows along, gives paw, lies down, gets petted |
-| ![Hand-drawn George comics at the flea market](docs/media/comics.webp) **Flea market** · browse comics and pick one up | ![Ordering a drink at the beach café](docs/media/drink.webp) **Food and drinks** · choose from the menu, then eat and drink |
-| ![Climbing the boulder wall](docs/media/climb.webp) **Ways to travel** · climb the wall, ride the jeepney, boat and motorbike | ![Map with all places](docs/media/map.webp) **Map** · jump to any place of the journey |
+## Engineering highlights
 
-## How I worked with AI agents
+- **[Characters from melted volumes](docs/ARCHITECTURE.md#characters-from-melted-volumes).** Distance functions blend into one skin, surface nets turn it into a mesh, and every vertex gets its joint weights automatically.
+- **[Path search without a navigation mesh](docs/ARCHITECTURE.md#path-search-for-the-dog).** The dog uses A* on a visibility graph. Searching nearby first cut one test route from 30.32 to 0.93 ms.
+- **[A camera that stays out of the way](docs/ARCHITECTURE.md#a-camera-that-stays-out-of-the-way).** Five rays look ahead for walls, trees and corners, and the movement does not depend on the frame rate.
+- **[Geometry without the engine](docs/ARCHITECTURE.md#geometry-without-the-engine).** Shapes are plain number arrays, so web workers can build outfits while the game keeps running.
+- **[Rules apart from drawing](docs/ARCHITECTURE.md#overview).** 35 of 75 modules do not import the 3D engine, and the logic tests run without a browser.
+- **[Resolution as a safety net](docs/ARCHITECTURE.md#performance).** The release build notices a low frame rate, draws coarser, and goes back a step if that does not help.
 
-I led this project as the product owner of three AI coding agents: Codex, Gemini and Claude Code. I set the goal, the scope and the look, played the results and decided what stays. The agents planned, wrote, tested and reviewed the code.
+## How I led the agents
 
 ```mermaid
 flowchart LR
@@ -54,19 +58,13 @@ flowchart LR
 | **Clear limits** | Agents decide on details and ask about scope, cost, privacy and publishing |
 | **Proof before praise** | Tests that did not run are listed as open, not as passed |
 
-**15 days** from the first commit to the gift version · **22** merged pull requests · **91** logic tests · **9** scripted browser runs
+Three decisions that show how this worked:
 
-**[Read the case study](docs/AI_WORKFLOW.md)** with the engine scorecard, a review that asked for changes, a performance problem that needed no new code, and what I would do differently.
+- **Engine.** Five engines on a scorecard with nine weighted criteria. The winner still had to prove itself in a small prototype first.
+- **Performance.** The game ran at 7 to 8 frames per second on my laptop. Measuring first showed a browser setting as the cause, so no code had to be rebuilt.
+- **Scope.** The date was fixed, so features had to go. Online save games were never built, and two finished drafts were removed again.
 
-## Under the hood
-
-- **Geometry from code.** Houses, trees, food, clothes and characters are written in TypeScript and built when the game starts, without a 3D modelling program.
-- **Characters with a continuous skin.** Soft volumes melt into one mesh with surface nets and move with a skeleton.
-- **A dog that finds his way.** George uses A* path search. He looks nearby first and widens the search only when needed.
-- **A camera that keeps the player in view.** Walls, tables, tree crowns and parasols count as obstacles for the camera, even where you can walk underneath.
-- **One world without loading screens.** Sky, light and fog change on the way from morning in Düsseldorf to night in Hội An.
-- **Smooth on more computers.** Still objects are merged into larger blocks, outfit previews are sewn in background threads, and the resolution drops when the frame rate stays low.
-- **Few dependencies.** The two Babylon.js packages are the only ones at runtime.
+**[Read the full case study](docs/AI_WORKFLOW.md)**
 
 ## Run it
 
@@ -92,15 +90,36 @@ npm run dev
 
 The interface of the game is in German. Your own comic covers and photos for the film evening go into [eigene-comics](eigene-comics/LIESMICH.md) and [eigene-fotos](eigene-fotos/LIESMICH.md), Git ignores them. Until then the screen in the garden says “Pictures here”.
 
-## Project structure
-
 ```text
-src/      game code: world, characters, camera, interface
-tests/    logic tests and browser playthroughs
+src/      rules, geometry, characters, camera, interface
+tests/    logic tests and browser runs
+docs/     architecture, AI workflow, pictures
 assets/   textures, map pictures, fonts
-docs/     AI workflow case study, pictures for this page
 scripts/  creates the placeholder model
 ```
+
+## The game
+
+A small journey with a pug called George. One connected world leads from home through Düsseldorf and Paris to Vietnam.
+
+| | |
+| --- | --- |
+| ![Character editor with outfits at the wardrobe](docs/media/editor.webp) **Character editor** · hair, glasses, make-up, clothes and jewelry | ![Commands above George the pug](docs/media/george.webp) **George** · follows along, gives paw, lies down, gets petted |
+| ![Hand-drawn George comics at the flea market](docs/media/comics.webp) **Flea market** · browse comics and pick one up | ![Ordering a drink at the beach café](docs/media/drink.webp) **Food and drinks** · choose from the menu, then eat and drink |
+| ![Climbing the boulder wall](docs/media/climb.webp) **Ways to travel** · climb the wall, ride the jeepney, boat and motorbike | ![Map with all places](docs/media/map.webp) **Map** · jump to any place of the journey |
+
+<details>
+<summary><b>More pictures of the journey</b></summary>
+
+The player starts at home, picks an outfit and walks out of the door with George. One connected world leads through Düsseldorf, Paris and Vietnam, and every place has its own time of day. On the way there is coffee at Bøhnli, ramen at Nokomi, shawarma from Mr. Zwirbel, a ride with the motorbike taxi Flitzo and an iced coffee on the beach at Mooncove Coffee, all of them invented. Nothing can be lost and there is no timer. After the last stop, an open-air film evening waits in the garden.
+
+| | |
+| --- | --- |
+| ![Düsseldorf in the morning](docs/media/duesseldorf.webp) **Düsseldorf** · coffee, ramen, a flea market | ![Paris at dusk](docs/media/paris.webp) **Paris** · blossoms, crêpes, the Eiffel Tower |
+| ![Boat landing in Ninh Bình](docs/media/ninhbinh.webp) **Ninh Bình** · a boat ride through a cave | ![Rice fields](docs/media/reisfelder.webp) **Rice fields** · terraces, buffalo, limestone hills |
+| ![Hội An at night](docs/media/hoian.webp) **Hội An** · lanterns, bún chả, a motorbike taxi | ![Film evening in the garden](docs/media/film.webp) **Film evening** · the end of the journey |
+
+</details>
 
 ---
 

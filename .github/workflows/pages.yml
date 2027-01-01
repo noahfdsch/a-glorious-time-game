@@ -1,8 +1,7 @@
 name: Publish the game
 
+# Started by hand. Needs "GitHub Actions" as the source in the Pages settings.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
